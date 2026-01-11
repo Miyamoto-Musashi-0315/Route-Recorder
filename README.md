@@ -1,50 +1,102 @@
-# Welcome to your Expo app 👋
+# Route Recorder & Revisit App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## 💡 The Problem
+*   **The "Rapido Shortcut"**: You're on a bike taxi and the driver takes an amazing shortcut you've never seen before. You want to remember it but might forget the turns by tomorrow.
+*   **The "Forgotten Path"**: You found a faster way through traffic (e.g., 10km in Bangalore takes 40 mins vs 1 hour on main roads), but next time you might not remember the exact turns.
 
-## Get started
+## 🚀 The Solution: Route Recorder
+**Route Recorder** solves this by letting you:
+1.  **Record** the path while you travel (just hit Start).
+2.  **Save** it permanently on your phone.
+3.  **Revisit** and navigate that exact same path anytime later with a visual map and GPS guidance.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## 1. What This App Does (In One Line)
 
-2. Start the app
+> Press **Record** → move → press **Stop** → route is saved → later press **Start** to follow the same path again.
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## 2. Core Features (MVP)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+* 📍 Record GPS location continuously
+* 🧭 Save route locally on device (with Name and Duration)
+* 🗺️ Display route on map (OSM)
+* 📂 Export route as GPX (Share Sheet)
+* ▶️ Revisit & navigate the same route
+* 🔒 Works with screen locked (background tracking configured)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## 3. Tech Stack
 
-When you're ready, run:
+### Frontend (Mobile App)
 
-```bash
-npm run reset-project
-```
+* **React Native**
+* **Expo (Managed Workflow)**
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Location & Sensors
 
-## Learn more
+* `expo-location` (foreground + background GPS)
 
-To learn more about developing your project with Expo, look at the following resources:
+### Maps
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+* `react-native-maps`
+* OpenStreetMap tiles (via Google Maps / Apple Maps provider usually, or OSM overlay)
 
-## Join the community
+### Storage
 
-Join our community of developers creating universal apps.
+* `AsyncStorage` (Metadata & Points)
+* `expo-file-system` (GPX generation)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Build & Distribution
+
+* Expo EAS Build
+
+---
+
+## 4. How to Run
+
+1.  **Install Dependencies**
+    ```bash
+    npm install
+    ```
+
+2.  **Start the App**
+    ```bash
+    npx expo start
+    ```
+
+3.  **Run on Device**
+    *   Scan the QR code with Expo Go (Android/iOS).
+    *   **Note**: For Background Location to work perfectly in production, you need to build the standalone app (EAS Build) as Expo Go has some background limitations.
+
+---
+
+## 5. Usage
+
+1.  **Record**: Go to "Start New Recording". Allow permissions. Walk/verification. Stop.
+2.  **Save**: Enter a name for your route.
+3.  **Revisit**: Tap on a saved route in the Home screen. See the path.
+4.  **Share**: Tap "Share GPX" to send the file to other apps (like OsmAnd).
+
+---
+
+## 6. Import & Navigation
+
+*   **Import Route**: To import a route from a friend, simply **open the GPX file** (e.g., from WhatsApp or Files) and select **"Open with Route Recorder"**. The app will detect the file and save the route immediately.
+*   **Navigation**: Select a route, press **Start Navigation**, and follow the blue dot along the path.
+
+## 7. Permissions
+
+*   **Location**: Required to track your movement. Select "Allow all the time" or "Always" for best background performance.
+
+---
+
+## 8. Project Structure
+
+*   `App.js`: Main Entry.
+*   `screens/`: UI Screens (Home, Recording, Detail).
+*   `services/`: Logic (Location, Storage).
+
